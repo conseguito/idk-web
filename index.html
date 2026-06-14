@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDK-TOOL | Centro Download</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'JetBrains Mono', monospace;
+      }
+
+      body {
+        background-color: #000000;
+        color: #ffffff;
+        line-height: 1.6;
+        overflow-x: hidden;
+        min-height: 100vh;
+      }
+
+      #vanta-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 1;
+      }
+
+      .content-layer {
+        position: relative;
+        z-index: 2;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 20px;
+        pointer-events: none;
+      }
+
+      header,
+      .hero-section,
+      .builds-section,
+      .gate-info-section,
+      a,
+      button {
+        pointer-events: auto;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 40px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #222222;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #ffffff;
+        letter-spacing: 2px;
+      }
+
+      .brand-logo {
+        height: 35px;
+        width: auto;
+        margin-right: 14px;
+        border-radius: 4px;
+      }
+
+      .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .nav-links a {
+        color: #888888;
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: color 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: #ffffff;
+      }
+
+      .hero-section {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+        margin-bottom: 60px;
+        align-items: center;
+      }
+
+      .badge-main {
+        display: inline-block;
+        background-color: #ffffff;
+        color: #000000;
+        padding: 4px 8px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+        letter-spacing: 1px;
+        border-radius: 2px;
+      }
+
+      h1 {
+        font-size: 2.6rem;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 25px;
+        color: #ffffff;
+        letter-spacing: -1px;
+      }
+
+      .subtitle {
+        font-size: 1rem;
+        color: #888888;
+        margin-bottom: 40px;
+        font-weight: 300;
+      }
+
+      .btn {
+        display: inline-block;
+        text-decoration: none;
+        padding: 12px 24px;
+        font-weight: 500;
+        font-size: 0.85rem;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        outline: none;
+        text-align: center;
+      }
+
+      .btn-primary {
+        background-color: #ffffff;
+        color: #000000;
+        border: 1px solid #ffffff;
+      }
+
+      .btn-primary:hover {
+        background-color: #000000;
+        color: #ffffff;
+        border-color: #ffffff;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+      }
+
+      .btn-secondary {
+        background-color: transparent;
+        color: #ffffff;
+        border: 1px solid #444444;
+      }
+
+      .btn-secondary:hover {
+        background-color: #ffffff;
+        color: #000000;
+        border-color: #ffffff;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+      }
+
+      .terminal-box {
+        background-color: rgba(5, 5, 5, 0.85);
+        border: 1px solid #222222;
+        border-radius: 8px;
+        backdrop-filter: blur(10px);
+        overflow: hidden;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+        width: 100%;
+      }
+
+      .terminal-bar {
+        background-color: #0d0d0d;
+        padding: 12px 16px;
+        border-bottom: 1px solid #222222;
+      }
+
+      .t-dot {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        margin-right: 6px;
+        background-color: #333333;
+      }
+
+      .terminal-content {
+        padding: 20px;
+        font-size: 0.8rem;
+        color: #888888;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+      }
+
+      .t-white {
+        color: #ffffff;
+        font-weight: 500;
+      }
+
+      .t-blue {
+        color: #0088ff;
+      }
+
+      .builds-section {
+        margin-bottom: 60px;
+      }
+
+      .builds-section h2 {
+        font-size: 1.3rem;
+        color: #ffffff;
+        margin-bottom: 25px;
+        font-weight: 700;
+        letter-spacing: 1px;
+      }
+
+      .builds-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .build-card {
+        background-color: rgba(5, 5, 5, 0.7);
+        border: 1px solid #222222;
+        border-radius: 6px;
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .build-card.premium-card {
+        border-color: #0088ff;
+        box-shadow: 0 0 15px rgba(0, 136, 255, 0.15);
+      }
+
+      .build-card h3 {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+        color: #ffffff;
+      }
+
+      .cmd-list {
+        list-style: none;
+        font-size: 0.85rem;
+        color: #aaa;
+        margin-bottom: 30px;
+      }
+
+      .cmd-list li {
+        margin-bottom: 12px;
+        padding-left: 15px;
+        position: relative;
+      }
+
+      .cmd-list li::before {
+        content: ">";
+        color: #0088ff;
+        position: absolute;
+        left: 0;
+        font-weight: bold;
+      }
+
+      .gate-info-section {
+        margin-bottom: 60px;
+      }
+
+      .gate-info-section h2 {
+        font-size: 1.3rem;
+        color: #ffffff;
+        margin-bottom: 25px;
+        font-weight: 700;
+        letter-spacing: 1px;
+      }
+
+      .info-container {
+        background-color: rgba(5, 5, 5, 0.85);
+        border: 1px solid #222222;
+        border-radius: 6px;
+        padding: 30px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+      }
+
+      .info-col {
+        background: #000000;
+        border: 1px solid #151515;
+        padding: 30px;
+        border-radius: 4px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .info-col h4 {
+        font-size: 1.1rem;
+        color: #ffffff;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+      }
+
+      .info-col p {
+        font-size: 0.85rem;
+        color: #666666;
+        font-weight: 300;
+      }
+
+      footer {
+        text-align: center;
+        padding-top: 40px;
+        margin-top: 80px;
+        border-top: 1px solid #222222;
+        color: #444444;
+        font-size: 0.8rem;
+      }
+
+      @media (max-width: 768px) {
+        header {
+          flex-direction: column;
+          text-align: center;
+          justify-content: center;
+        }
+
+        .nav-links {
+          justify-content: center;
+          gap: 15px;
+        }
+
+        .hero-section,
+        .builds-container,
+        .info-grid {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+
+        h1 {
+          font-size: 2rem;
+        }
+
+        .build-card,
+        .info-col {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="vanta-canvas"></div>
+    <div class="content-layer">
+      <header>
+        <div class="brand">
+          <img src="https://i.imgur.com/8Clv9cw.jpeg" alt="IDK logo" class="brand-logo"> IDK-TOOL
+        </div>
+        <div class="nav-links">
+          <a href="#download-section">// scarica strumenti</a>
+          <a href="https://discord.com/users/1511302328442028122" target="_blank">// discord</a>
+        </div>
+      </header>
+      <div class="hero-section">
+        <div class="hero-left">
+          <div class="badge-main">[ DOWNLOAD SUITE ]</div>
+          <h1>OSINT AUTOMATION. <br>TERMINAL LOOKUP. </h1>
+          <p class="subtitle">Piccoli script snelli scritti in Python per velocizzare il controllo e la ricerca di account o informazioni partendo da un nickname o da un ID direttamente da terminale.</p>
+        </div>
+        <div class="hero-right">
+          <div class="terminal-box">
+            <div class="terminal-bar">
+              <span class="t-dot"></span>
+              <span class="t-dot"></span>
+              <span class="t-dot"></span>
+            </div>
+            <div class="terminal-content">
+              <div>🔑 Inserisci chiave: <span class="t-white">*******</span>
+              </div>
+              <div class="t-blue">================================================</div>
+              <div class="t-blue"> IDK\\TOOLS </div>
+              <div class="t-blue">================================================</div>
+              <div> Comando | Descrizione</div>
+              <div>------------------------------------------------</div>
+              <div> idk\id/scan | Discord ID Lookup</div>
+              <div> idk\user/scan | Username Profile</div>
+              <div class="t-blue">================================================</div>
+              <br>
+              <div>Inserisci comando >>> <span class="t-white">idk\user/scan conseguito</span>
+              </div>
+              <div class="t-blue">🚀 Avvio scansione moduli integrati...</div>
+              <div>
+                <span class="t-blue">[FOUND] ✅</span> https://www.instagram.com/conseguito
+              </div>
+              <div>
+                <span class="t-blue">[FOUND] ✅</span> https://www.tiktok.com/@conseguito
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="builds-section" id="download-section">
+        <h2>// BUILD DISPONIBILI</h2>
+        <div class="builds-container">
+          <div class="build-card">
+            <div>
+              <h3>IDK-Tool (Free Build)</h3>
+              <ul class="cmd-list">
+                <li>Interfaccia grafica da terminale strutturata con pannelli e tabelle (Libreria Rich)</li>
+                <li>Comando per avviare la ricerca mirata: <code>idk-hunt &lt;username&gt;</code>
+                </li>
+                <li>Database dei target modificabile liberamente inserendo gli URL nel file esterno <code>siti.txt</code>
+                </li>
+                <li>Genera un file report di testo locale con il salvataggio automatico di tutti i risultati trovati</li>
+              </ul>
+            </div>
+            <a href="https://github.com/conseguito/idk-tool/archive/refs/heads/main.zip" class="btn btn-secondary" style="width: 100%;"> [ Scarica Archivio .ZIP ] </a>
+          </div>
+          <div class="build-card premium-card">
+            <div>
+              <h3 style="color: #0088ff;">IDK-Tool (Premium Build)</h3>
+              <ul class="cmd-list">
+                <li>Struttura standalone ottimizzata per riga di comando</li>
+                <li>Database dei link pre-compilato internamente per la massima rapidità</li>
+                <li>Modulo OSINT integrato dedicato per l'analisi avanzata dei target</li>
+                <li>Menu di selezione comandi interattivo gestibile direttamente da shell</li>
+              </ul>
+            </div>
+            <a href="https://github.com/conseguito/idk-tool-/archive/refs/heads/main.zip" class="btn btn-primary" style="width: 100%;"> [ Installa Versione Pro ] </a>
+          </div>
+        </div>
+      </div>
+      <div class="gate-info-section">
+        <h2>// ACCESSO & SUPPORTO</h2>
+        <div class="info-container">
+          <div class="info-grid">
+            <div class="info-col">
+              <div>
+                <h4>Sostieni il Progetto</h4>
+                <p>Se vuoi dare una mano e supportare lo sviluppo e l'aggiunta di nuovi moduli, puoi lasciare un contributo del tutto libero e volontario.</p>
+              </div>
+              <a href="https://paypal.me/IL_TUO_LINK" target="_blank" class="btn btn-primary" style="width: 100%; font-weight: bold;"> [ Fai una Donazione Libera ] </a>
+            </div>
+            <div class="info-col">
+              <div>
+                <h4>Richiedi l'Accesso Privato</h4>
+                <p>Se vuoi fare domande sullo script, proporre modifiche o richiedere direttamente la chiave d'accesso per sbloccare la Suite Privata, scrivimi.</p>
+              </div>
+              <a href="https://discord.com/users/1511302328442028122" target="_blank" class="btn btn-secondary" style="width: 100%; border: 1px solid #222;"> [ Scrivimi su Discord ] </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer> IDK-TOOL // PROJECT ECOSYSTEM &copy; 2026 </footer>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r124/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.24/vanta.net.min.js"></script>
+    <script>
+      window.addEventListener('DOMContentLoaded', () => {
+        VANTA.NET({
+          el: "#vanta-canvas",
+          mouseControls: true,
+          touchControls: true,
+          gyroControls: false,
+          minHeight: 200.00,
+          minWidth: 200.00,
+          scale: 1.00,
+          scaleMobile: 1.00,
+          color: 0x333333,
+          backgroundColor: 0x000000,
+          points: 12.00,
+          maxDistance: 20.00,
+          spacing: 15.00
+        });
+      });
+    </script>
+  </body>
+</html>
